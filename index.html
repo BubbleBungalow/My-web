@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Bungalow Cleaning Co.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#eafcff,#ffffff);
+color:#222;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:80px 20px 40px;
+background:rgba(255,255,255,0.7);
+backdrop-filter:blur(12px);
+}
+
+h1{font-size:44px;color:#0099cc;margin:0;}
+p{color:#555;}
+
+/* BUTTONS */
+.btn{
+display:inline-block;
+padding:12px 20px;
+margin:8px;
+border-radius:30px;
+background:linear-gradient(135deg,#00aaff,#00d4ff);
+color:#fff;
+text-decoration:none;
+font-weight:500;
+border:none;
+cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+padding:60px 20px;
+text-align:center;
+position:relative;
+z-index:1;
+}
+
+h2{color:#0077aa;}
+
+/* CARDS */
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+.card{
+background:#fff;
+padding:18px;
+width:200px;
+border-radius:14px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* FORM */
+form{
+max-width:500px;
+margin:0 auto;
+background:#fff;
+padding:20px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid #ddd;
+font-family:Poppins;
+}
+
+textarea{resize:none;height:80px;}
+
+#price{
+font-size:28px;
+color:#00aaff;
+margin-top:10px;
+font-weight:600;
+}
+
+/* FOOTER */
+footer{
+background:#0099cc;
+color:#fff;
+text-align:center;
+padding:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Bubble Bungalow</h1>
+<p>Professional Residential Cleaning Services</p>
+<a href="#booking" class="btn">Book Now</a>
+<a href="#pricing" class="btn">Pricing</a>
+</header>
+
+<!-- SERVICES -->
+<section>
+<h2>Our Services</h2>
+<div class="cards">
+<div class="card">Standard<br>$165</div>
+<div class="card">Deep Clean<br>$210</div>
+<div class="card">Airbnb<br>$145+</div>
+<div class="card">Move In/Out<br>$275+</div>
+</div>
+</section>
+
+<!-- PRICING CALCULATOR -->
+<section id="pricing">
+<h2>Instant Quote</h2>
+
+<select id="service" onchange="calc()">
+<option value="165">Standard Cleaning</option>
+<option value="210">Deep Cleaning</option>
+<option value="145">Airbnb</option>
+<option value="275">Move In/Out</option>
+</select>
+
+<select id="rooms" onchange="calc()">
+<option value="0">1 Bedroom</option>
+<option value="25">2 Bedrooms</option>
+<option value="50">3 Bedrooms</option>
+<option value="75">4 Bedrooms</option>
+</select>
+
+<select id="bath" onchange="calc()">
+<option value="0">1 Bathroom</option>
+<option value="20">2 Bathrooms</option>
+<option value="40">3 Bathrooms</option>
+</select>
+
+<div id="price">$165</div>
+</section>
+
+<!-- BOOKING FORM -->
+<section id="booking">
+<h2>Book a Cleaning</h2>
+
+<form onsubmit="sendBooking(event)">
+
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="text" id="address" placeholder="Home Address" required>
+
+<select id="type">
+<option>Standard Cleaning</option>
+<option>Deep Cleaning</option>
+<option>Airbnb Turnover</option>
+<option>Move In/Out</option>
+</select>
+
+<input type="date" id="date" required>
+
+<textarea id="notes" placeholder="Special instructions..."></textarea>
+
+<button class="btn" type="submit">Submit Booking</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 Bubble Bungalow Cleaning Co.</p>
+</footer>
+
+<script>
+function calc(){
+let s=+document.getElementById("service").value;
+let r=+document.getElementById("rooms").value;
+let b=+document.getElementById("bath").value;
+document.getElementById("price").innerText="$"+(s+r+b);
+}
+calc();
+
+function sendBooking(e){
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let address=document.getElementById("address").value;
+let type=document.getElementById("type").value;
+let date=document.getElementById("date").value;
+
+alert(
+"Booking Submitted!\n\n"+
+"Name: "+name+"\n"+
+"Email: "+email+"\n"+
+"Address: "+address+"\n"+
+"Service: "+type+"\n"+
+"Date: "+date
+);
+}
+</script>
+
+</body>
+</html>
